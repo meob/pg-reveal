@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f0f12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="PG Reveal" />
+  <title>PG Reveal</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <p class="hint" id="hint">Scratch to reveal</p>
+      <p class="counter" id="counter" aria-live="polite"></p>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="frame" id="frame">
+        <img class="reveal-img" id="revealImg" alt="Revealed image" draggable="false" />
+        <canvas class="scratch-canvas" id="scratchCanvas" aria-label="Scratch area"></canvas>
+        <div class="slideshow" id="slideshow" aria-hidden="true">
+          <img class="slideshow-img" id="slideshowImgA" alt="" draggable="false" />
+          <img class="slideshow-img" id="slideshowImgB" alt="" draggable="false" />
+        </div>
+        <div class="vignette" id="vignette" aria-hidden="true"></div>
+        <div class="transition-veil" id="transitionVeil" aria-hidden="true"></div>
+      </div>
+    </main>
+
+    <div class="done-overlay" id="doneOverlay" hidden>
+      <div class="done-card">
+        <p class="done-title">Completed</p>
+        <p class="done-text" id="doneText">You revealed all images.</p>
+        <button class="btn" id="btnRestart" type="button">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="9722ae9e-6667-4675-aca2-46e44e59366c"></script>
+</body>
+</html>

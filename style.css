@@ -1,0 +1,250 @@
+:root {
+  --bg: #0f0f12;
+  --fg: #e8e6e1;
+  --muted: #8a8880;
+  --accent: #c9a86c;
+  --frame-border: rgba(255, 255, 255, 0.08);
+  --done-overlay-bg: rgba(242, 249, 246, 0.3);
+  --done-overlay-blur: 1px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 100vh;
+  padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0)
+    env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+}
+
+.topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem 0.5rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.counter {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem 1.25rem;
+}
+
+.frame {
+  --origin-x: 50%;
+  --origin-y: 50%;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--frame-border);
+  background: #1a1a1f;
+  touch-action: none;
+}
+
+.reveal-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  z-index: 1;
+  filter: none;
+  transform: scale(1);
+  transform-origin: var(--origin-x) var(--origin-y);
+  will-change: transform, filter;
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  z-index: 2;
+  transform: scale(1);
+  transform-origin: var(--origin-x) var(--origin-y);
+  will-change: transform, opacity;
+}
+
+.scratch-canvas:active {
+  cursor: grabbing;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--origin-x) var(--origin-y),
+    rgba(0, 0, 0, 0) 28%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
+  will-change: opacity;
+}
+
+.transition-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  background: #0a0a0c;
+  will-change: opacity;
+}
+
+.slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  background: transparent;
+  transition: opacity 1500ms ease-in-out;
+  will-change: opacity;
+}
+
+.slideshow.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slideshow-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+  transition: opacity 1500ms ease-in-out;
+  will-change: opacity;
+}
+
+.done-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--done-overlay-bg);
+  backdrop-filter: blur(var(--done-overlay-blur));
+}
+
+.done-overlay.finale {
+  background: transparent;
+  backdrop-filter: none;
+  align-items: flex-end;
+  padding-bottom: 2.5rem;
+  pointer-events: none;
+}
+
+.done-overlay.finale .done-card {
+  pointer-events: auto;
+  background: rgba(24, 24, 29, 0.82);
+}
+
+.done-overlay[hidden] {
+  display: none;
+}
+
+.done-card {
+  width: 100%;
+  max-width: 20rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--frame-border);
+  background: #18181d;
+  text-align: center;
+}
+
+.done-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.done-text {
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.25rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: rgba(201, 168, 108, 0.12);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
