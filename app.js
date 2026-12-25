@@ -188,6 +188,24 @@
     return new Promise((resolve) => window.setTimeout(resolve, ms));
   }
 
+  function supportsCanvasFilter() {
+    if (!("filter" in ctx)) return false;
+    try {
+      const probe = document.createElement("canvas");
+      probe.width = 1;
+      probe.height = 1;
+      const pctx = probe.getContext("2d");
+      pctx.filter = "brightness(0.1)";
+      pctx.fillStyle = "#fff";
+      pctx.fillRect(0, 0, 1, 1);
+      return pctx.getImageData(0, 0, 1, 1).data[0] < 250;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  const CANVAS_FILTER_SUPPORTED = supportsCanvasFilter();
+
   function loadImageElement(src) {
     if (coverImageCache.has(src)) {
       const cached = coverImageCache.get(src);
@@ -243,6 +261,7 @@
 
   function paintGrayCover() {
     resizeCanvasToFrame();
+    canvas.style.filter = "none";
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.globalCompositeOperation = "source-over";
@@ -285,12 +304,20 @@
 
     const isFirstDirectCover = startFromFirstImage && index === 1;
     const brightness = isFirstDirectCover ? DIRECT_COVER_BRIGHTNESS : COVER_BRIGHTNESS;
+    const coverFilter = `brightness(${brightness}) saturate(${COVER_SATURATE})`;
 
     try {
       const coverImg = await loadImageElement(coverSrc);
-      ctx.filter = `brightness(${brightness}) saturate(${COVER_SATURATE})`;
-      drawImageCover(coverImg);
-      ctx.filter = "none";
+      if (CANVAS_FILTER_SUPPORTED) {
+        ctx.filter = coverFilter;
+        drawImageCover(coverImg);
+        ctx.filter = "none";
+        canvas.style.filter = "none";
+      } else {
+        ctx.filter = "none";
+        drawImageCover(coverImg);
+        canvas.style.filter = coverFilter;
+      }
     } catch (e) {
       paintGrayCover();
     }
@@ -415,6 +442,7 @@
     imgEl.style.transform = `scale(${BASE_ZOOM})`;
     canvas.style.transform = `scale(${BASE_ZOOM})`;
     imgEl.style.filter = "none";
+    canvas.style.filter = "none";
     vignetteEl.style.opacity = "0";
     veilEl.style.opacity = "0";
     canvas.style.opacity = "1";
